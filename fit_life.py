@@ -16,9 +16,9 @@ greeting()
 try:
     user_name = input("\nWhat is your name?\n")
     if len(user_name) < 2:
-        raise Exception
+        raise ValueError
 
-except Exception:
+except ValueError:
     print("ERROR! Your name is to short! Try again")
     user_name = input("\nWhat is your name?\n")
 
@@ -51,8 +51,7 @@ user_height = round(user_height, 1)
 # 3 Рассчет Индекса Массы Тела
 def bmi_calculate(user_weight, user_height):
     """Рассчета Индекса Массы Тела (BMI) по формуле"""
-    bmi = round(user_weight / user_height ** 2, 1)
-    return bmi
+    return round(user_weight / user_height ** 2, 1)
 
 
 # 4 Рассчет нормы потребления воды
@@ -60,8 +59,7 @@ def water_calculate(user_weight):
     """Рассчет нормы потребления воды по формуле"""
     water_norm_ml = user_weight * 30
     water_lt = water_norm_ml / 1000
-    water_lt = round(water_lt, 1)
-    return water_lt
+    return round(water_lt, 1)
 
 
 print("\nWAIT! Now we are calculating your body mass index (BMI)...\n")
@@ -72,12 +70,13 @@ print(f"\nDear {user_name}. Thanks for waiting! All READY!\n")
 print(f"For your weight {user_weight} kg and height {user_height} m \n")
 
 print("Your personal body mass index (BMI) is", end=" ")
-print(f"{bmi_calculate(user_weight, user_height)}\n")
+bmi = bmi_calculate(user_weight, user_height)
+print(f"{bmi}\n")
 
 print("Also, we have calculated your recommended water consumption.\n")
 print(f"According to your age {user_age}")
-
-print(f"Your water norm is {water_calculate(user_weight)}", end=" ")
+water = water_calculate(user_weight)
+print(f"Your water norm is {water}", end=" ")
 print("liters per day.\n")
 
 print('=' * 50)
